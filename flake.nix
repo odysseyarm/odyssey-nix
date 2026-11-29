@@ -18,19 +18,24 @@
       };
       channels = builtins.fromJSON (builtins.readFile ./channels.json);
       package =
-        _channel: record:
+        channel: record:
         let
-          pname = "odyssey-desktop";
+          suffix = if channel == "stable" then "" else "-${channel}";
+          pname = "odyssey-desktop${suffix}";
           inherit (record) version;
           src = pkgs.fetchurl { inherit (record) url hash; };
-          contents = pkgs.appimageTools.extractType2 { inherit pname version src; };
+          contents = pkgs.appimageTools.extract { inherit pname version src; };
         in
         pkgs.appimageTools.wrapType2 {
           inherit pname version src;
           meta.license = pkgs.lib.licenses.unfree;
+          # Distinct binary and launcher names let stable and nightly install side by side.
           extraInstallCommands = ''
             install -Dm644 ${contents}/odyssey-desktop.desktop \
-              $out/share/applications/odyssey-desktop.desktop
+              $out/share/applications/${pname}.desktop
+            substituteInPlace $out/share/applications/${pname}.desktop \
+              --replace-fail 'Exec=odyssey-desktop' 'Exec=${pname}' \
+              --replace-fail 'Name=Odyssey' 'Name=Odyssey${if channel == "stable" then "" else " Nightly"}'
             cp -r ${contents}/usr/share/icons $out/share/
           '';
         };
