@@ -40,9 +40,19 @@
           '';
         };
       packages = builtins.mapAttrs package channels;
+      module = import ./nixos-module.nix { defaultPackage = packages.stable; };
     in
     {
       packages.${system} =
         packages // (if builtins.hasAttr "stable" packages then { default = packages.stable; } else { });
+      nixosModules.default = module;
+      checks.${system} = {
+        nixos-module = import ./nixos-module-check.nix {
+          inherit nixpkgs pkgs;
+          nixosModule = module;
+          defaultPackage = packages.stable;
+        };
+        usb-access = import ./usb-access-test.nix { inherit pkgs module; };
+      };
     };
 }
