@@ -1,8 +1,8 @@
 {
   "nightly": {
-    "hash": "sha256-/xhoqlOKq1fPF5CTcCvNeCH0uGo4yeprI3mNeW64pj8=",
-    "url": "https://cache.odysseyarm.com/desktop/ff1868aa538aab57cf179093702bcd7821f4b86a38c9ea6b23798d796eb8a63f/Odyssey.AppImage",
-    "version": "0.7.7-nightly.20261218.t044043.g8f907849a0e2"
+    "hash": "sha256-A/Z5TOiICmjvTFCrnAQIVBy4p1gR1cTpfSb+a75E4Fk=",
+    "url": "https://cache.odysseyarm.com/desktop/03f6794ce8880a68ef4c50ab9c0408541cb8a75811d5c4e97d26fe6bbe44e059/Odyssey.AppImage",
+    "version": "0.7.7-nightly.20261219.t033833.gccab8de10082"
   },
   "stable": {
     "hash": "sha256-AUILTks0J1Ti/YzdWU9AEjK03CclUQYbJmjdzwsr7ho=",
