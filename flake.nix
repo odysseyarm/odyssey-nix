@@ -17,7 +17,7 @@
         config.allowUnfree = true;
       };
       channels = builtins.fromJSON (builtins.readFile ./channels.json);
-      package =
+      appimage =
         channel: record:
         let
           suffix = if channel == "stable" then "" else "-${channel}";
@@ -39,7 +39,34 @@
             cp -r ${contents}/usr/share/icons $out/share/
           '';
         };
-      packages = builtins.mapAttrs package channels;
+      native =
+        channel: record:
+        let
+          inherit (record) storePath version;
+          src = builtins.appendContext storePath { ${storePath}.path = true; };
+          nightly = channel == "nightly";
+          pname = if nightly then "odyssey-desktop-nightly" else "odyssey-desktop";
+          title = if nightly then "Odyssey Nightly" else "Odyssey";
+        in
+        pkgs.runCommand "${pname}-${version}" {
+          inherit pname version;
+          meta.mainProgram = pname;
+          meta.license = pkgs.lib.licenses.unfree;
+        } ''
+          icons=share/icons/hicolor/256x256/apps
+          mkdir -p "$out/bin" "$out/share/applications" "$out/$icons"
+          test -x ${src}/bin/odyssey-desktop
+          ln -s ${src}/bin/odyssey-desktop "$out/bin/${pname}"
+          ln -s ${src}/$icons/odyssey-desktop.png "$out/$icons/${pname}.png"
+          substitute ${src}/share/applications/odyssey-desktop.desktop \
+            "$out/share/applications/${pname}.desktop" \
+            --replace-fail 'Name=Odyssey' 'Name=${title}' \
+            --replace-fail 'Icon=odyssey-desktop' 'Icon=${pname}'
+        '';
+      packages = pkgs.lib.concatMapAttrs (channel: record: {
+        ${channel} = if record ? storePath then native channel record else appimage channel record;
+        "${channel}-appimage" = appimage channel record;
+      }) channels;
       module = import ./nixos-module.nix { defaultPackage = packages.stable; };
     in
     {
