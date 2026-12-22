@@ -1,9 +1,9 @@
 {
   "nightly": {
-    "hash": "sha256-OaGTz7z4Kc0bp4iAOkS+YH7JyrAYcjNeQUQaZmzmvXk=",
-    "storePath": "/nix/store/ll3q363qd8smydmji6b9q6f79x5aqzf9-odyssey-desktop-nixos-0.7.7-nightly.20261221.t091542.g37960fb3ba3e",
-    "url": "https://cache.odysseyarm.com/desktop/39a193cfbcf829cd1ba788803a44be607ec9cab01872335e41441a666ce6bd79/Odyssey.AppImage",
-    "version": "0.7.7-nightly.20261221.t091542.g37960fb3ba3e"
+    "hash": "sha256-EMIasHvlEUzpTscsqSqu3lKdvhkpUdEr/Vbba63VENw=",
+    "storePath": "/nix/store/36999vxphwyqr317l4djldh6jzagm3ps-odyssey-desktop-nixos-0.7.7-nightly.20261222.t034617.gf39d2fc05380",
+    "url": "https://cache.odysseyarm.com/desktop/10c21ab07be5114ce94ec72ca92aaede529dbe192951d12bfd56db6badd510dc/Odyssey.AppImage",
+    "version": "0.7.7-nightly.20261222.t034617.gf39d2fc05380"
   },
   "stable": {
     "hash": "sha256-AUILTks0J1Ti/YzdWU9AEjK03CclUQYbJmjdzwsr7ho=",
